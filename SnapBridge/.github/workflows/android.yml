@@ -1,0 +1,45 @@
+name: Build SnapBridge APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configure Snap Camera Kit credentials
+        env:
+          CAMERA_KIT_API_TOKEN: ${{ secrets.CAMERA_KIT_API_TOKEN }}
+          CAMERA_KIT_LENS_GROUP_ID: ${{ secrets.CAMERA_KIT_LENS_GROUP_ID }}
+          CAMERA_KIT_LENS_IDS: ${{ secrets.CAMERA_KIT_LENS_IDS }}
+        run: |
+          {
+            echo "CAMERA_KIT_API_TOKEN=$CAMERA_KIT_API_TOKEN"
+            echo "CAMERA_KIT_LENS_GROUP_ID=$CAMERA_KIT_LENS_GROUP_ID"
+            echo "CAMERA_KIT_LENS_IDS=$CAMERA_KIT_LENS_IDS"
+          } >> gradle.properties
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Build debug APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnapBridge-debug
+          path: app/build/outputs/apk/debug/app-debug.apk

@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.SnapBridge" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">#101522</item>
+        <item name="android:navigationBarColor">#101522</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">#7667F8</item>
+        <item name="colorSecondary">#21C7A8</item>
+    </style>
+</resources>
