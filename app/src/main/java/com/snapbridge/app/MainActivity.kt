@@ -70,6 +70,7 @@ class MainActivity : AppCompatActivity() {
                 lifecycleOwner = this
             )
             imageProcessorSource = source
+            source.startPreview(true)
 
             val session = Session(context = this) {
                 apiToken(BuildConfig.CAMERA_KIT_API_TOKEN)
